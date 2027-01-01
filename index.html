@@ -39,13 +39,30 @@
       display: inline-block;
       margin-top: 10px;
     }
+    button {
+      background: #7c3aed;
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    #message {
+      font-weight: bold;
+      color: #7c3aed;
+      margin-top: 15px;
+      min-height: 24px;
+    }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>Hi, I'm Amahfides 👋</h1>
     <p>I'm learning software engineering step by step.</p>
-    <p>This is my first website. I built it with HTML + CSS.</p>
+    <p>This is my first website. I built it with HTML + CSS + JavaScript.</p>
     <h2>What I'm learning:</h2>
     <ul>
       <li>HTML</li>
@@ -53,8 +70,28 @@
       <li>JavaScript</li>
       <li>Python</li>
     </ul>
-    <div class="badge">Day 2 - I added CSS!</div>
+    <div class="badge">Day 3 - I added JavaScript!</div>
+    <br>
+    <button onclick="cheerMe()">Tap to Cheer Me On 🎉</button>
+    <p id="message"></p>
+    <p id="count">You have cheered 0 times</p>
     <p>Follow my journey on GitHub!</p>
   </div>
+
+  <script>
+    let count = 0;
+    function cheerMe() {
+      count = count + 1;
+      document.getElementById("count").innerText = "You have cheered " + count + " times";
+      const messages = [
+        "You're doing amazing, Amahfides! 💪",
+        "Keep going! Future software engineer! 🚀",
+        "Day 3 and you already know JavaScript! 🔥",
+        "Proud of you! Never stop learning! ❤️"
+      ];
+      const random = messages[Math.floor(Math.random() * messages.length)];
+      document.getElementById("message").innerText = random;
+    }
+  </script>
 </body>
 </html>
